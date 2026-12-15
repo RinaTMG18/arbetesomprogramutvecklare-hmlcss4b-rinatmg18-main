@@ -1,18 +1,110 @@
+
 <!DOCTYPE html>
-<html lang="sv">
+<html>
 <head>
-    <meta charset="UTF-8">
-    <title>Min uppgift</title>
-    <link rel="stylesheet" href="style.css">
+    <title>Min sida</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial;
+            color: white;
+            text-align: center;
+            background-image: url("assets/images/background.jpg");
+            background-size: cover;
+            background-position: center;
+            min-height: 100vh;
+        }
+
+        #clock {
+            font-size: 60px;
+            margin-top: 100px;
+        }
+
+        #date {
+            font-size: 18px;
+        }
+
+        .weather {
+            margin-top: 30px;
+        }
+
+        .weather img {
+            width: 50px;
+        }
+
+        .weather h2 {
+            font-size: 30px;
+        }
+
+        .info {
+            margin: 30px;
+            padding: 10px;
+            background-color: rgba(0, 0, 0, 0.3);
+        }
+
+        table {
+            margin: auto;
+        }
+
+        td {
+            padding: 8px;
+        }
+    </style>
 </head>
 
 <body>
-    <div class="container">
-    <div class="box blue">Blå</div>
-    <div class="box red">Röd</div>
-    <div class="box green">Grön</div>
-    <div class="box yellow">Gul</div>
-</div>
+
+    <h1 id="clock">10:10</h1>
+    <p id="date">Monday</p>
+
+    <script>
+        function updateClock() {
+            let now = new Date();
+
+            document.getElementById("clock").textContent =
+                now.toLocaleTimeString("en-GB", {
+                    hour: "2-digit",
+                    minute: "2-digit"
+                });
+
+            document.getElementById("date").textContent =
+                now.toLocaleDateString("en-US", {
+                    weekday: "long",
+                    month: "long",
+                    day: "numeric"
+                });
+        }
+
+        updateClock();
+        setInterval(updateClock, 1000);
+    </script>
+
+    <div class="weather">
+        <img src="https://cdn-icons-png.flaticon.com/512/1163/1163661.png" alt="Cloudy">
+        <h2>-9°C</h2>
+        <p>Helsinki</p>
+        <p>Cloudy</p>
+    </div>
+
+    <div class="info">
+        <h2>Weather information</h2>
+
+        <table>
+            <tr>
+                <td>Place</td>
+                <td>Helsinki</td>
+            </tr>
+            <tr>
+                <td>Temperature</td>
+                <td>-9°C</td>
+            </tr>
+        </table>
+
+       
+
+        
+    </div>
 
 </body>
 </html>
